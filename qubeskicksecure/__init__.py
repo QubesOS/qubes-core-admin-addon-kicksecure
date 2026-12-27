@@ -74,4 +74,6 @@ class QubesKicksecureExtension(qubes.ext.Extension):
     ):
         """Add tags to AppVMs that become based upon Kicksecure."""
         # pylint: disable=too-many-positional-arguments,unused-argument
+        if event == "property-set:template" and not vm.is_halted():
+            return
         self.apply_tags(vm)
